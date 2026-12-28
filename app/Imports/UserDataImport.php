@@ -2,16 +2,16 @@
 
 namespace App\Imports;
 
-use Maatwebsite\Excel\Concerns\ToCollection;
+use Maatwebsite\Excel\Concerns\Import;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
-class UserDataImport implements ToCollection
+class UserDataImport implements Import
 {
-    public function collection(Collection $rows)
+    public function transform(Collection $rows): Collection
     {
-        // Log that the collection method is being called
-        \Log::debug('UserDataImport::collection called', ['row_count' => $rows->count()]);
+        // Log that the transform method is being called
+        \Log::debug('UserDataImport::transform called', ['row_count' => $rows->count()]);
 
         // Log the raw rows for debugging
         \Log::debug('Raw Excel Rows:', ['rows' => $rows->toArray()]);

@@ -61,7 +61,7 @@ class DashboardController extends Controller
                 // The collection contains raw data (indexed arrays), so transform it manually
                 \Log::debug('Transforming raw data manually in processImport');
                 $userDataImport = new UserDataImport();
-                $usersCollection = $userDataImport->collection($usersCollection);
+                $usersCollection = $userDataImport->transform($usersCollection);
             }
 
             // Ensure the collection contains associative arrays
